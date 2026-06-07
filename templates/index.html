@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeIntel | Advanced Trading Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="brand">Trade<span>Intel</span></div>
+        <nav>
+            <ul class="nav-menu">
+                <li><button class="active" data-q="Financial Markets">
+                    <span class="nav-icon">📊</span> <span class="nav-label">Global Markets</span>
+                </button></li>
+                <li><button data-q="Forex">
+                    <span class="nav-icon">💱</span> <span class="nav-label">Forex Exchange</span>
+                </button></li>
+                <li><button data-q="Crypto">
+                    <span class="nav-icon">₿</span> <span class="nav-label">Cryptocurrency</span>
+                </button></li>
+                <li><button data-q="NASDAQ">
+                    <span class="nav-icon">🏙️</span> <span class="nav-label">Tech Stocks</span>
+                </button></li>
+                <li><button data-q="Gold">
+                    <span class="nav-icon">🏅</span> <span class="nav-label">Commodities</span>
+                </button></li>
+            </ul>
+        </nav>
+
+        <div class="watchlist-section" style="margin-top: 2rem;">
+            <h3 style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; letter-spacing: 1.5px;">Watchlist</h3>
+            <ul id="watchlistItems" style="list-style: none; padding: 0;">
+                <!-- Watchlist items will load here -->
+            </ul>
+        </div>
+
+        <!-- API Health Section -->
+        <div class="api-health">
+            <h3>Network Health</h3>
+            <div class="health-item">
+                <span>NewsAPI</span>
+                <span id="newsStatus" class="status online">Connected</span>
+            </div>
+            <div class="health-item">
+                <span>Alpha Vantage</span>
+                <span id="avStatus" class="status online">Connected</span>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.7rem; color: var(--text-muted);">
+                Auto-resilience active
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+        <div class="top-bar">
+            <div>
+                <h1>Dashboard</h1>
+                <p id="currentFilter" style="color: var(--text-muted);">Institutional intelligence for global markets.</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search Symbol (e.g. AAPL, BTC, EURUSD)...">
+                <button id="searchBtn">Analyze</button>
+            </div>
+        </div>
+
+        <!-- Global Notifications -->
+        <div id="errorBar" class="error-bar"></div>
+
+        <!-- Market Snapshots -->
+        <section class="market-section">
+            <h2>Market Snapshot</h2>
+            <div id="marketGrid" class="market-grid">
+                <!-- Market cards will load here -->
+                <div class="market-card" style="opacity: 0.5;">
+                    <div class="symbol">SEARCH SYMBOL</div>
+                    <div class="price">--.--</div>
+                    <div class="change">0.00%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intelligence Feed -->
+        <section class="news-section">
+            <h2>Intelligence Feed</h2>
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 1rem; color: var(--text-muted);">Syncing intelligence...</p>
+            </div>
+            <div id="newsGrid" class="news-grid">
+                <!-- News cards will load here -->
+            </div>
+        </section>
+
+        <!-- Pagination -->
+        <div id="pager" class="pager" style="display: none;">
+            <button id="prevBtn" class="btn-pager" disabled>Previous</button>
+            <span id="pageInfo" style="font-weight: 600; color: var(--text-muted);">Page 1</span>
+            <button id="nextBtn" class="btn-pager">Next</button>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

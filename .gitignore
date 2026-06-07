@@ -1,0 +1,40 @@
+# TradeIntel - Python & Cache artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pycache
+
+# Environment / Secrets - NEVER commit these
+.env
+*.env
+
+# SQLite Database (auto-created on first run)
+*.db
+*.sqlite3
+
+# Logs - generated at runtime
+logs/
+*.log
+
+# IDE & Editor configs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Python virtual environments
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Scratch / debug test scripts
+tests/check_env.py
+tests/test_market.py
+tests/test_news.py
+tests/test_watchlist.py
