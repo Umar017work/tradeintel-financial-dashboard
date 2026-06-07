@@ -1,0 +1,21 @@
+# GitHub repository topics (add these in Settings → About on GitHub)
+# These make the project discoverable under relevant topic pages.
+
+topics:
+  - python
+  - flask
+  - rest-api
+  - fintech
+  - trading
+  - sqlite
+  - alpha-vantage
+  - newsapi
+  - backend
+  - portfolio-project
+  - dashboard
+  - financial-data
+  - api-integration
+  - dark-mode
+
+# To apply these topics via GitHub CLI:
+#   gh repo edit --add-topic python,flask,rest-api,fintech,trading,sqlite,alpha-vantage,newsapi,backend,portfolio-project

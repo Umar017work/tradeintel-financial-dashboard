@@ -2,17 +2,17 @@
 
 ![TradeIntel Banner](static/images/banner.png)
 
-# TradeIntel — Trading Intelligence Dashboard
+# TradeIntel — Advanced Trading Intelligence Dashboard
 
-**A production-grade financial dashboard built with Python & Flask.**  
-Consuming live market data and financial news from multiple REST APIs with enterprise-level resilience patterns.
+**A high-performance financial intelligence platform built with Python and Flask.**  
+TradeIntel aggregates real-time market data and global financial news, providing a unified dashboard for informed trading decisions.
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.x-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
 [![SQLite](https://img.shields.io/badge/SQLite-Watchlist-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
-[Live Demo](#) · [Features](#-features) · [Install](#-installation) · [Architecture](#️-architecture)
+[Live Demo](#) · [Features](#-features) · [Installation](#-installation) · [Architecture](#-architecture) · [Skills Demonstrated](#-skills-demonstrated)
 
 </div>
 
@@ -20,54 +20,45 @@ Consuming live market data and financial news from multiple REST APIs with enter
 
 ## 📌 Project Overview
 
-TradeIntel is a **fintech portfolio project** that demonstrates production-ready API integration practices. It aggregates real-time financial news from [NewsAPI](https://newsapi.org) and live market quotes from [Alpha Vantage](https://www.alphavantage.co), presenting them through a sleek, dark-mode dashboard.
+TradeIntel is a production-grade fintech dashboard designed to demonstrate robust API integration, state management, and resilient backend architecture. It bridges the gap between raw data and actionable intelligence by consuming live feeds from **Alpha Vantage** and **NewsAPI**.
 
-The focus is on **backend engineering quality** — the resilience layer, rate-limit handling, retry logic, logging, and clean service architecture are all designed to showcase skills applicable to real trading technology environments.
+The project focuses on **resilience** — implementing exponential backoff, rate-limit sensing, and graceful degradation to ensure the dashboard remains functional even under heavy load or API constraints.
 
 ---
 
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| 📰 **Live News Feed** | Paginated financial headlines from NewsAPI with query-based filtering |
-| 📈 **Market Quotes** | Real-time price & change data for stocks, forex pairs, and crypto |
-| ⭐ **Persistent Watchlist** | SQLite-backed watchlist — survives server restarts |
-| 🔄 **Retry + Backoff** | Exponential backoff (1s → 2s → 4s) on transient server errors |
-| 🚦 **Rate Limit Detection** | Detects HTTP 429 and provider-specific "Note"/"Information" messages |
-| 📋 **Structured Logging** | Timestamped file + console logs for every API request and retry |
-| 🔗 **URL State Sync** | Search query and page number persist in the browser URL |
-| 📱 **Responsive Layout** | Sidebar collapses gracefully on smaller viewports |
-| 🔑 **Secure Config** | All secrets via `.env`, never hardcoded |
+- 📰 **Intelligence Feed**: Real-time financial news with paginated results and query-based filtering.
+- 📈 **Market Insights**: Live price quotes and performance metrics for stocks, forex, and cryptocurrency.
+- ⭐ **Persistent Watchlist**: SQLite-backed watchlist that synchronizes across sessions.
+- 🔄 **Auto-Resilience**: Intelligent retry logic with exponential backoff for transient API failures.
+- 🚦 **Rate Limit Handling**: Proactive detection of provider-specific rate limits with user-friendly fallback states.
+- 🔗 **Deep Linking**: Search queries and pagination state are synchronized with the browser URL.
+- 📱 **Adaptive UI**: High-contrast dark mode with a responsive sidebar for mobile and desktop viewports.
+- 🔑 **Enterprise Security**: Zero-secret architecture utilizing environment variables for all sensitive keys.
 
 ---
 
 ## 📸 Screenshots
 
+### Home Dashboard
+![Home Dashboard](static/screenshots/dashboard_home.png)
+
+### Search & Intelligence Results
+![Search Results](static/screenshots/search_results.png)
+
+### Market Data & Watchlist
 <div align="center">
-
-### Dashboard Home
-![Dashboard Home](static/screenshots/dashboard_home.png)
-
-### Intelligence Feed & Search
-![News Feed](static/screenshots/news_results.png)
-
-### Market Data Cards
-![Market Data](static/screenshots/market_data.png)
-
-### Pagination Controls
-![Pagination](static/screenshots/pagination.png)
-
-### API Health & Rate Limit Handling
-![API Status](static/screenshots/api_status.png)
-
-### Error Handling
-![Error Handling](static/screenshots/error_handling.png)
-
-### Mobile Responsive View
-![Mobile View](static/screenshots/mobile_view.png)
-
+  <img src="static/screenshots/market_cards.png" width="48%" />
+  <img src="static/screenshots/watchlist_sidebar.png" width="48%" />
 </div>
+
+### Pagination & Navigation
+![Pagination](static/screenshots/pagination_controls.png)
+
+### Resilience & Error Handling
+*Graceful degradation when API limits are reached*
+![Error Handling](static/screenshots/error_handling.png)
 
 ---
 
@@ -75,7 +66,7 @@ The focus is on **backend engineering quality** — the resilience layer, rate-l
 
 ```mermaid
 graph TD
-    Browser["🌐 Client Browser"]
+    Browser["🌐 Client Browser (Vanilla JS)"]
     Flask["⚗️ Flask Application (app.py)"]
     News["📰 NewsService"]
     Market["📈 MarketService"]
@@ -98,33 +89,19 @@ graph TD
 
 ### Directory Structure
 
-```
+```text
 tradeintel/
-├── app.py                  # Flask routes & application entry point
-├── config.py               # Centralised configuration (env vars)
-├── requirements.txt
-├── .env.example            # ← copy this to .env
-│
-├── services/
-│   ├── api_client.py       # Base client: retry logic, rate-limit handling, logging
-│   ├── news_service.py     # NewsAPI integration
-│   ├── market_service.py   # Alpha Vantage integration
-│   ├── watchlist_service.py# SQLite CRUD for watchlist symbols
-│   └── database.py         # DB initialisation
-│
-├── templates/
-│   └── index.html          # Single-page Jinja2 template
-│
-├── static/
-│   ├── style.css           # Dark-mode CSS design system
-│   ├── script.js           # Vanilla JS frontend engine
-│   └── screenshots/        # README assets
-│
-├── tests/
-│   └── test_api_client.py  # Unit tests for resilience layer
-│
-└── logs/
-    └── app.log             # Runtime logs (gitignored)
+├── app.py                  # Main Flask entry point and API routes
+├── config.py               # Centralized configuration management
+├── services/               # Modular service layer
+│   ├── api_client.py       # Base client with retry/backoff logic
+│   ├── news_service.py     # NewsAPI integration logic
+│   ├── market_service.py   # Alpha Vantage integration logic
+│   └── watchlist_service.py # SQLite CRUD operations
+├── static/                 # Frontend assets (CSS, JS, Screenshots/Banner)
+├── templates/              # HTML templates (Jinja2)
+├── tests/                  # Automated test suites
+└── requirements.txt        # Python dependencies
 ```
 
 ---
@@ -133,16 +110,12 @@ tradeintel/
 
 | Layer | Technology |
 |---|---|
-| **Language** | Python 3.10+ |
-| **Web Framework** | Flask 3.x |
-| **HTTP Client** | Requests |
-| **Database** | SQLite (via Python stdlib `sqlite3`) |
-| **Config / Secrets** | python-dotenv |
-| **Production Server** | Gunicorn |
-| **Frontend** | Vanilla JS + CSS (no frameworks) |
-| **News API** | NewsAPI.org |
-| **Market API** | Alpha Vantage |
-| **Fonts** | Google Fonts (Outfit) |
+| **Backend** | Python 3.10+, Flask 3.x, Gunicorn |
+| **Data Layer** | SQLite3, Pathlib |
+| **APIs** | NewsAPI, Alpha Vantage |
+| **Resilience** | Requests, Exponential Backoff |
+| **Frontend** | Vanilla JavaScript, CSS3 (Modern Grid/Flexbox) |
+| **Typography** | Google Fonts (Outfit) |
 
 ---
 
@@ -150,122 +123,98 @@ tradeintel/
 
 ### Prerequisites
 - Python 3.10 or later
-- A free [NewsAPI key](https://newsapi.org/register)
-- A free [Alpha Vantage key](https://www.alphavantage.co/support/#api-key)
+- [NewsAPI Key](https://newsapi.org/register) (Free)
+- [Alpha Vantage Key](https://www.alphavantage.co/support/#api-key) (Free)
 
-### Steps
+### Fresh Clone Setup
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/your-username/tradeintel.git
 cd tradeintel
 
-# 2. Create and activate a virtual environment
+# 2. Setup Virtual Environment
 python -m venv venv
-# Windows
+# Windows:
 venv\Scripts\activate
-# macOS / Linux
+# Linux/macOS:
 source venv/bin/activate
 
-# 3. Install dependencies
+# 3. Install Dependencies
 pip install -r requirements.txt
 
-# 4. Configure environment variables
+# 4. Configure Environment
 cp .env.example .env
-# Open .env in a text editor and fill in your API keys
+# Open .env and add your API keys:
+# NEWS_API_KEY=your_key_here
+# ALPHA_VANTAGE_KEY=your_key_here
 
-# 5. Run the application
+# 5. Run Application
 python app.py
 ```
 
-Open your browser at **http://localhost:5000** 🎉
+Open **http://localhost:5000** to see TradeIntel in action.
 
 ---
 
 ## 🔑 Environment Variables
 
-Create a `.env` file in the project root (copy from `.env.example`):
-
-| Variable | Required | Description |
-|---|---|---|
-| `ALPHA_VANTAGE_KEY` | ✅ Yes | Alpha Vantage API key for market quotes |
-| `NEWS_API_KEY` | ✅ Yes | NewsAPI.org key for financial headlines |
-| `DEBUG` | No | Flask debug mode (default: `True`) |
-| `PORT` | No | Server port (default: `5000`) |
-| `SECRET_KEY` | No | Flask session secret (change for production) |
-
-> **Free Tier Limits:**  
-> Alpha Vantage: 25 req/day · 5 req/min  
-> NewsAPI: 100 req/day (developer plan)  
-> TradeIntel gracefully handles these limits with user-friendly messages and automatic retry.
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `ALPHA_VANTAGE_KEY` | Yes | - | Your Alpha Vantage API Key |
+| `NEWS_API_KEY` | Yes | - | Your NewsAPI.org API Key |
+| `DEBUG` | No | `True` | Flask Debug Mode |
+| `PORT` | No | `5000` | Server Port |
+| `SECRET_KEY` | No | `trade-intel...` | Flask session secret |
 
 ---
 
-## 🌐 Deployment
+## 🧠 Skills Demonstrated
 
-Configure for Render, Railway, or any WSGI host:
-
-1. Push to a GitHub repository
-2. Connect repository to [Render.com](https://render.com) or [Railway.app](https://railway.app)
-3. Add `ALPHA_VANTAGE_KEY` and `NEWS_API_KEY` as environment variables in the dashboard
-4. Set the **start command** to:
-   ```
-   gunicorn app:app
-   ```
-
----
-
-## 🧠 Engineering Skills Demonstrated
-
-### 1. Production REST API Consumption
-Modular service layer (`NewsService`, `MarketService`) that normalises disparate JSON response schemas into a clean internal format consumed by the frontend.
-
-### 2. Resilient HTTP Client
-`APIClient` base class implements:
-- **3 automatic retries** on 5xx server errors
-- **Exponential backoff**: 1 s → 2 s → 4 s delays
-- **429 / Rate-limit detection**: handles both standard HTTP 429 and provider-specific "Note" / "Information" fields unique to Alpha Vantage
-
-### 3. Secure API Key Management
-All credentials loaded exclusively from environment variables using `python-dotenv`. Startup validation warns when keys are missing; the app continues in degraded mode rather than crashing.
-
-### 4. Persistent Data Layer (SQLite)
-`WatchlistService` uses Python's built-in `sqlite3` module for zero-dependency CRUD operations. The database is created automatically on first run.
-
-### 5. Stateful Frontend without a Framework
-Vanilla JavaScript manages application state (search query, page number, watchlist), syncs state to the browser URL for shareability, and updates the DOM incrementally — no React/Vue/Angular.
-
-### 6. Structured Logging & Observability
-Every API request, retry, and rate-limit event is logged with timestamp, severity, and service name to both the console and `logs/app.log`.
-
-### 7. Production Pagination
-Implements query-synchronised, on-demand pagination respecting NewsAPI's 10-page maximum for free-tier keys.
+1. **Production-Grade API Integration**: Decoupled service layer that handles heterogeneous JSON schemas from multiple providers.
+2. **Resilience Engineering**: Implementation of the Retry pattern with exponential backoff to handle transient network errors.
+3. **Graceful Degradation**: UI/UX design that responds to rate limits by providing fallback data rather than hard errors.
+4. **Clean Architecture**: Separation of concerns between the API client, domain services, and the presentation layer.
+5. **State Synchronization**: Maintaining application state (filters, pagination) through URL parameters without a frontend framework.
+6. **Security Best Practices**: Decoupling secrets from source code through strictly enforced environment variable patterns.
 
 ---
 
 ## 📈 Future Improvements
 
-- [ ] **Portfolio Tracker** — Real-time P&L for a user-defined set of holdings
-- [ ] **WebSocket Prices** — Live streaming quotes without page refresh
-- [ ] **User Accounts** — Secure authentication for personalised watchlists
-- [ ] **PostgreSQL Migration** — Replace SQLite for multi-user production deployment
-- [ ] **Caching Layer** — Redis-backed response cache to reduce API round-trips
-- [ ] **CI / CD Pipeline** — GitHub Actions for automated test runs on push
+- [ ] **Portfolio Simulations**: Real-time P&L tracking for simulated holdings.
+- [ ] **Technical Analysis Charts**: Interactive Candlestick charts using Plotly/Chart.js.
+- [ ] **User Auth**: Secure authentication for multi-user watchlist management.
+- [ ] **Redis Caching**: Performance optimization for frequently accessed market data.
+- [ ] **CI/CD Pipeline**: GitHub Actions for automated testing and deployment.
 
 ---
 
-## 🧪 Running Tests
+## 🧪 Testing
+
+Run the test suite using `pytest`:
 
 ```bash
-# From the tradeintel/ directory:
-python -m pytest tests/test_api_client.py -v
+python -m pytest tests/
 ```
 
-The test suite covers the core resilience engine:
-- ✅ Retry on 5xx errors (4 total calls: 1 initial + 3 retries)
-- ✅ No retry on 4xx authentication failures
-- ✅ 429 rate-limit detection with correct sleep duration
-- ✅ `simulate_429` flag bypasses network entirely
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+<div align="center">
+
+**Developed as a Portfolio Project by [Your Name]**  
+*Showcasing backend expertise and full-stack integration.*
+
+[GitHub](https://github.com/your-username) · [LinkedIn](https://linkedin.com/in/your-profile)
+
+</div>
+irely
 - ✅ `_handle_error` format consistency
 
 ---
